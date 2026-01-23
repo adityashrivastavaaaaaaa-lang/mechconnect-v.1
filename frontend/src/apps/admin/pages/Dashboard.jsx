@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import GlassCard from '../../../shared/components/GlassCard';
 import { IndianRupee, Activity, Users, AlertTriangle } from 'lucide-react';
+import { API_URL } from '../../../../config';
 
 const Dashboard = () => {
     const [stats, setStats] = useState({
@@ -16,7 +17,7 @@ const Dashboard = () => {
         const fetchStats = async () => {
             try {
                 // Mocking response for now as backend might be empty
-                // const res = await axios.get('http://localhost:5001/api/admin/stats');
+                // const res = await axios.get(`${API_URL}/api/admin/stats`);
                 // setStats(res.data);
 
                 // Simulated Data for Demo
