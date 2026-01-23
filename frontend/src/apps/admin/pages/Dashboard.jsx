@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import GlassCard from '../../../shared/components/GlassCard';
 import { IndianRupee, Activity, Users, AlertTriangle } from 'lucide-react';
-import { API_URL } from '../../../../config';
+import { API_URL } from '../../../config';
 
 const Dashboard = () => {
     const [stats, setStats] = useState({
