@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { motion } from 'framer-motion';
+import { API_URL } from '../../../../config';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -12,7 +13,7 @@ const Login = () => {
 
     const handleSendOTP = async () => {
         try {
-            await axios.post('http://localhost:5001/api/auth/otp/send', { phone });
+            await axios.post(`${API_URL}/api/auth/otp/send`, { phone });
             setStep('OTP');
         } catch (err) {
             setError('Failed to send OTP');
@@ -21,7 +22,7 @@ const Login = () => {
 
     const handleVerify = async () => {
         try {
-            const res = await axios.post('http://localhost:5001/api/auth/otp/verify', { phone, otp, role: 'partner' });
+            const res = await axios.post(`${API_URL}/api/auth/otp/verify`, { phone, otp, role: 'partner' });
             localStorage.setItem('partnerToken', res.data.token);
 
             if (res.data.user?.isVerified) {

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Shield, Lock, Mail, AlertCircle, CheckCircle } from 'lucide-react';
+import { API_URL } from '../../../../config';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -26,8 +27,8 @@ const Login = () => {
         setLoading(true);
         try {
             const url = isLogin
-                ? 'http://localhost:5001/api/auth/login'
-                : 'http://localhost:5001/api/auth/register';
+                ? `${API_URL}/api/auth/login`
+                : `${API_URL}/api/auth/register`;
 
             const res = await axios.post(url, formData);
 
