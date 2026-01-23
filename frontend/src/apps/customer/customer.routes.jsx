@@ -1,6 +1,8 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
+import BluetoothConnect from './pages/BluetoothConnect';
+import Community from './pages/Community';
 import JobHistory from './pages/JobHistory';
 import Profile from './pages/Profile';
 import Login from './pages/auth/Login';
@@ -43,6 +45,10 @@ const CustomerRoutes = () => {
                 <Route path="/payment" element={<Payment />} />
                 <Route path="/rating" element={<Rating />} />
                 <Route path="/invoice" element={<Invoice />} />
+
+                {/* Rider Features */}
+                <Route path="/bluetooth" element={<BluetoothConnect />} />
+                <Route path="/community" element={<Community />} />
             </Routes>
         </div>
     );

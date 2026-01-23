@@ -10,9 +10,9 @@ export const SocketProvider = ({ children }) => {
     const [socket, setSocket] = useState(null);
 
     useEffect(() => {
-        // If API_URL is empty (production), connect to current host ('/')
+        // Connect to API_URL (Configured for Prod/Dev)
         const newSocket = io(API_URL || '/', {
-            path: '/socket.io/', // Standard path
+            path: '/socket.io/',
             reconnection: true
         });
         setSocket(newSocket);

@@ -9,7 +9,7 @@ const Login = () => {
     const [isLogin, setIsLogin] = useState(true);
     const [formData, setFormData] = useState({
         name: '',
-        email: '',
+        phone: '',
         password: '',
         role: 'admin'
     });
@@ -94,16 +94,16 @@ const Login = () => {
                     )}
 
                     <div>
-                        <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Email Address</label>
+                        <label className="block text-xs font-bold text-text-secondary uppercase mb-1">Phone Number</label>
                         <div className="relative">
-                            <Mail className="absolute left-4 top-3.5 text-text-secondary" size={18} />
+                            <Shield className="absolute left-4 top-3.5 text-text-secondary" size={18} />
                             <input
-                                type="email"
-                                name="email"
-                                value={formData.email}
+                                type="text"
+                                name="phone"
+                                value={formData.phone}
                                 onChange={handleChange}
                                 className="w-full bg-navy-900 border border-navy-700 rounded-xl pl-12 pr-4 py-3 text-white outline-none focus:border-primary transition-all"
-                                placeholder="admin@domain.com"
+                                placeholder="9999999999"
                                 required
                             />
                         </div>

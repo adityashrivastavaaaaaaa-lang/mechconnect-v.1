@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Shield, MapPin, Zap, Wrench, Battery, Fuel, AlertCircle, Star, Bell, Calendar } from 'lucide-react';
+import { Shield, MapPin, Zap, Wrench, Battery, Fuel, AlertCircle, Star, Bell, Calendar, Bluetooth, Users } from 'lucide-react';
 import ServiceGrid from './ServiceGrid';
 import SOSButton from '../../../shared/components/SOSButton';
 
@@ -109,6 +109,41 @@ const Home = () => {
                             <span className="text-xs font-bold text-slate-500">{item.label}</span>
                         </motion.button>
                     ))}
+                </div>
+            </div>
+
+            {/* Rider Features */}
+            <div className="px-6 mb-6">
+                <h3 className="text-slate-800 font-bold text-lg mb-4">Rider Hive</h3>
+                <div className="grid grid-cols-2 gap-4">
+                    <motion.button
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => navigate('/bluetooth')}
+                        className="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-2xl text-white shadow-lg shadow-indigo-500/20 relative overflow-hidden"
+                    >
+                        <div className="relative z-10">
+                            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-3 backdrop-blur-sm">
+                                <Bluetooth size={20} />
+                            </div>
+                            <h4 className="font-bold text-lg leading-tight mb-1">Connect Ride</h4>
+                            <p className="text-xs opacity-80">Sync helmet & bike</p>
+                        </div>
+                        <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl" />
+                    </motion.button>
+
+                    <motion.button
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => navigate('/community')}
+                        className="bg-white p-4 rounded-2xl border border-slate-100 shadow-lg shadow-slate-200/50 relative overflow-hidden"
+                    >
+                        <div className="relative z-10">
+                            <div className="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center mb-3 text-orange-500">
+                                <Users size={20} />
+                            </div>
+                            <h4 className="font-bold text-slate-800 text-lg leading-tight mb-1">Rider Club</h4>
+                            <p className="text-xs text-slate-500">Join 50k+ riders</p>
+                        </div>
+                    </motion.button>
                 </div>
             </div>
 
