@@ -16,13 +16,31 @@ connectDB();
 
 // Middleware
 app.use(express.json());
-app.use(cors({ origin: FRONTEND_URL, credentials: true }));
+
+const allowedOrigins = [
+    FRONTEND_URL,
+    "https://mechconnect-v-1.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:5001"
+];
+
+app.use(cors({
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true
+}));
+
 app.use(helmet());
 app.use(morgan('dev'));
 
 // Socket.io
 const io = initSocket(server, {
-    origin: FRONTEND_URL,
+    origin: allowedOrigins,
     methods: ["GET", "POST"]
 });
 
