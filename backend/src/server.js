@@ -67,21 +67,12 @@ const path = require('path');
 app.use('/api/jobs', jobRoutes);
 
 // --------------------------
-// Deployment: Serve Frontend
+// Deployment: API Only Mode
 // --------------------------
-const __dirname1 = path.resolve();
+// Since Frontend is hosted on Vercel, Backend should NOT serve static files.
+// This prevents crashes if ../frontend/dist is missing.
 
-if (process.env.NODE_ENV === 'production') {
-    // Serve static files from frontend build
-    app.use(express.static(path.join(__dirname1, '../frontend/dist')));
-
-    // Handle React Routing (return index.html for any non-API route)
-    app.get('*', (req, res) => {
-        res.sendFile(path.resolve(__dirname1, '../frontend/dist', 'index.html'));
-    });
-} else {
-    app.get('/', (req, res) => res.send('MechConnect Backend Running (Dev Mode)'));
-}
+app.get('/', (req, res) => res.send('MechConnect Backend API is Running 🚀'));
 
 // Socket modular loading
 // ...
