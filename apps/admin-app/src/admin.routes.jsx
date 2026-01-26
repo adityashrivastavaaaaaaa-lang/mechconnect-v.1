@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation, Outlet } from 'react-router-dom';
 import { Globe, Users, Shield, DollarSign, BarChart2, Settings as SettingsIcon, LayoutDashboard, Package } from 'lucide-react';
 import Dashboard from './pages/Dashboard';
 import CommandCenter from './pages/CommandCenter';
@@ -9,12 +9,10 @@ import PartnersPage from './pages/Partners';
 import PricingLive from './pages/PricingLive';
 import Analytics from './pages/Analytics';
 import Settings from './pages/Settings';
-
 import Login from './pages/auth/Login';
 
 const SidebarItem = ({ to, icon: Icon, label }) => {
     const location = useLocation();
-    // Improved active check slightly for exact matches or sub-paths
     const isActive = location.pathname === to || (to !== '/dashboard' && location.pathname.startsWith(to));
 
     return (
@@ -52,17 +50,7 @@ const AdminLayout = () => {
                     </div>
                 </header>
                 <div className="p-0">
-                    <Routes>
-                        <Route path="/dashboard" element={<Dashboard />} />
-                        <Route path="/command" element={<CommandCenter />} />
-                        <Route path="/pricing" element={<PricingLive />} />
-                        <Route path="/inventory" element={<Inventory />} />
-                        <Route path="/users" element={<UsersPage />} />
-                        <Route path="/partners" element={<PartnersPage />} />
-                        <Route path="/analytics" element={<Analytics />} />
-                        <Route path="/settings" element={<Settings />} />
-                        <Route path="*" element={<Dashboard />} />
-                    </Routes>
+                    <Outlet />
                 </div>
             </main>
         </div>
@@ -73,7 +61,18 @@ const AdminRoutes = () => {
     return (
         <Routes>
             <Route path="/" element={<Login />} />
-            <Route path="/*" element={<AdminLayout />} />
+            <Route element={<AdminLayout />}>
+                <Route path="dashboard" element={<Dashboard />} />
+                <Route path="command" element={<CommandCenter />} />
+                <Route path="pricing" element={<PricingLive />} />
+                <Route path="inventory" element={<Inventory />} />
+                <Route path="users" element={<UsersPage />} />
+                <Route path="partners" element={<PartnersPage />} />
+                <Route path="analytics" element={<Analytics />} />
+                <Route path="settings" element={<Settings />} />
+                {/* Fallback to Dashboard for unknown routes inside admin */}
+                <Route path="*" element={<Dashboard />} />
+            </Route>
         </Routes>
     );
 };
