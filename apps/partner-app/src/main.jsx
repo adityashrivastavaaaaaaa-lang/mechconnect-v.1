@@ -8,7 +8,7 @@ import './index.css'
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <div className="dark bg-dark min-h-screen text-slate-200">
-            <BrowserRouter>
+            <BrowserRouter basename="/partner-app">
                 <SocketProvider>
                     <PartnerRoutes />
                 </SocketProvider>

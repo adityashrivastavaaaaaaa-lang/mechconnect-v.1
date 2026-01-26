@@ -12,5 +12,6 @@ export default defineConfig({
     },
     server: {
         port: 5174, // Different port for customer app
-    }
+    },
+    base: '/customer-app/',
 })
