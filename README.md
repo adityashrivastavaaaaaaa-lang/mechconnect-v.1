@@ -6,6 +6,10 @@
 ---
 
 ## 🏗️ The Validated Architecture
+## Phase 1: Project Structure Setup
+- [/] Create new directory structure for separated apps
+- [/] Set up shared component library package
+- [/] Configure build tools for each applaunch.
 
 We use a **Single Monorepo** strategy for rapid development, designed to split into dedicated subdomains at launch.
 

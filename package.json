@@ -1,0 +1,23 @@
+{
+    "name": "mechconnect-monorepo",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev:customer": "npm run dev --workspace=customer-app",
+        "dev:partner": "npm run dev --workspace=partner-app",
+        "dev:admin": "npm run dev --workspace=admin-app",
+        "dev:backend": "npm run dev --workspace=backend",
+        "build:customer": "npm run build --workspace=customer-app",
+        "build:partner": "npm run build --workspace=partner-app",
+        "build:admin": "npm run build --workspace=admin-app",
+        "build:all": "npm run build --workspaces --if-present",
+        "install:all": "npm install"
+    },
+    "description": "MechConnect - India's Premier Roadside Assistance Network",
+    "author": "Aditya Shrivastava",
+    "license": "MIT"
+}

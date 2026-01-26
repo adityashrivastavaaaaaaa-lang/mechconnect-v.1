@@ -90,9 +90,20 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
     try {
-        const { email, password } = req.body;
-        const user = await User.findOne({ email });
+        const { email, phone, password } = req.body;
+
+        // Support both email and phone login
+        let user;
+        if (email) {
+            user = await User.findOne({ email });
+        } else if (phone) {
+            user = await User.findOne({ phone });
+        } else {
+            return res.status(400).json({ message: 'Email or phone number required' });
+        }
+
         if (!user) return res.status(400).json({ message: 'Invalid credentials' });
+        if (!user.password) return res.status(400).json({ message: 'Invalid credentials' });
 
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });

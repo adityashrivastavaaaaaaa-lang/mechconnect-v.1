@@ -1,0 +1,26 @@
+{
+    "name": "@mechconnect/shared",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./index.js",
+    "exports": {
+        "./components/*": "./components/*.jsx",
+        "./hooks/*": "./hooks/*.js",
+        "./context/*": "./context/*.jsx",
+        "./utils/*": "./utils/*.js",
+        "./config": "./config.js"
+    },
+    "peerDependencies": {
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0"
+    },
+    "dependencies": {
+        "axios": "^1.13.2",
+        "clsx": "^2.1.1",
+        "framer-motion": "^12.28.1",
+        "lucide-react": "^0.562.0",
+        "socket.io-client": "^4.8.3",
+        "tailwind-merge": "^3.4.0"
+    }
+}
