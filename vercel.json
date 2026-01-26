@@ -1,0 +1,21 @@
+{
+    "version": 2,
+    "rewrites": [
+        {
+            "source": "/customer-app/:match*",
+            "destination": "/customer-app/index.html"
+        },
+        {
+            "source": "/partner-app/:match*",
+            "destination": "/partner-app/index.html"
+        },
+        {
+            "source": "/admin/:match*",
+            "destination": "/admin/index.html"
+        },
+        {
+            "source": "/:match*",
+            "destination": "/index.html"
+        }
+    ]
+}
